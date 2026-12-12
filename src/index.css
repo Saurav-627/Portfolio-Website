@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,39 +6,38 @@
 
 @layer base {
   :root {
-    /* Theme Colors (Futuristic Dark by default) */
-    --primary-color: #6366F1;     /* Deep Indigo */
+    --primary-color: #6366F1;
     --primary-glow: rgba(99, 102, 241, 0.25);
-    --accent-color: #38BDF8;      /* Electric Blue */
+    --accent-color: #38BDF8;
     --accent-glow: rgba(56, 189, 248, 0.25);
-    --secondary-color: #8B5CF6;   /* Purple */
+    --secondary-color: #8B5CF6;
     --secondary-glow: rgba(139, 92, 246, 0.25);
 
     --bg-main: #050816;
     --bg-card: #0F172A;
     --text-main: #f8fafc;
     --text-muted: #94a3b8;
-    --border-color: rgba(99, 102, 241, 0.12);
-    --glass-bg: rgba(15, 23, 42, 0.65);
+    --border-color: rgba(99, 102, 241, 0.14);
+    --glass-bg: rgba(15, 23, 42, 0.72);
     --noise-opacity: 0.015;
   }
 
-  /* Light Theme (For theme switch support, but keeping it premium and harmonious) */
   .light {
-    --bg-main: #fafaff;
+    --bg-main: #f8fafc;
     --bg-card: #ffffff;
     --text-main: #0f172a;
     --text-muted: #475569;
-    --border-color: rgba(99, 102, 241, 0.1);
-    --glass-bg: rgba(255, 255, 255, 0.7);
+    --border-color: rgba(99, 102, 241, 0.12);
+    --glass-bg: rgba(255, 255, 255, 0.82);
     --primary-color: #4f46e5;
-    --primary-glow: rgba(79, 70, 229, 0.15);
+    --primary-glow: rgba(79, 70, 229, 0.16);
     --noise-opacity: 0.005;
   }
 
   html {
     scroll-behavior: smooth;
     font-size: 14px;
+    overflow-x: clip;
   }
 
   @media (min-width: 768px) {
@@ -51,92 +50,81 @@
     background-color: var(--bg-main);
     color: var(--text-main);
     font-family: 'Inter', 'Manrope', system-ui, sans-serif;
-    @apply antialiased transition-colors duration-500 overflow-x-hidden;
+    overflow-x: clip;
+    @apply antialiased transition-colors duration-300;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Space Grotesk', 'Outfit', system-ui, sans-serif;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
     color: var(--text-main);
     @apply tracking-tight;
   }
 }
 
 @layer components {
-  /* Premium Glassmorphism */
   .glass {
     background-color: var(--glass-bg);
-    backdrop-filter: blur(16px) saturate(120%);
-    -webkit-backdrop-filter: blur(16px) saturate(120%);
+    backdrop-filter: blur(12px) saturate(120%);
+    -webkit-backdrop-filter: blur(12px) saturate(120%);
     border: 1px solid var(--border-color);
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
   }
 
-  /* Bento Grid/Premium Card Styles */
   .card-premium {
     background-color: var(--bg-card);
     border: 1px solid var(--border-color);
-    @apply rounded-2xl p-4 sm:p-5 md:p-6 transition-all duration-500 relative overflow-hidden;
-    background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0) 100%);
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
-  }
-
-  .card-premium::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: radial-gradient(800px circle at var(--mouse-x, 0) var(--mouse-y, 0), rgba(99, 102, 241, 0.08), transparent 40%);
-    z-index: 1;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.5s ease;
-  }
-
-  .card-premium:hover::before {
-    opacity: 1;
+    @apply rounded-2xl p-4 sm:p-5 md:p-6 relative overflow-hidden;
+    background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.025) 0%, rgba(255, 255, 255, 0) 100%);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    will-change: transform;
   }
 
   .card-premium:hover {
-    @apply -translate-y-1;
-    border-color: rgba(99, 102, 241, 0.3);
-    box-shadow: 0 16px 30px -10px var(--primary-glow);
+    transform: translate3d(0, -4px, 0);
+    border-color: rgba(99, 102, 241, 0.35);
+    box-shadow: 0 16px 32px -12px var(--primary-glow);
   }
 
-  /* High Quality Buttons */
   .btn-primary {
-    @apply px-4 sm:px-5 py-2 sm:py-2.5 rounded-full font-bold transition-all duration-300 transform active:scale-95 text-white flex items-center justify-center gap-2;
+    @apply px-4 sm:px-5 py-2.5 rounded-full font-bold text-white flex items-center justify-center gap-2 text-xs sm:text-sm;
     background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
     box-shadow: 0 4px 15px -3px var(--primary-glow);
-    @apply text-xs sm:text-sm;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
   }
 
   .btn-primary:hover {
-    box-shadow: 0 12px 25px -5px var(--primary-glow), 0 0 15px rgba(139, 92, 246, 0.3);
-    @apply -translate-y-0.5;
+    transform: translate3d(0, -2px, 0);
+    box-shadow: 0 10px 24px -5px var(--primary-glow), 0 0 14px rgba(139, 92, 246, 0.25);
+  }
+
+  .btn-primary:active {
+    transform: scale(0.97);
   }
 
   .btn-outline {
-    @apply px-4 sm:px-5 py-2 sm:py-2.5 rounded-full font-bold transition-all duration-300 transform active:scale-95 border flex items-center justify-center gap-2;
+    @apply px-4 sm:px-5 py-2.5 rounded-full font-bold border flex items-center justify-center gap-2 text-xs sm:text-sm;
     border-color: var(--border-color);
-    background-color: rgba(255, 255, 255, 0.02);
+    background-color: rgba(255, 255, 255, 0.03);
     color: var(--text-main);
-    @apply text-xs sm:text-sm;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
   }
 
   .btn-outline:hover {
+    transform: translate3d(0, -2px, 0);
     border-color: var(--primary-color);
     background-color: rgba(99, 102, 241, 0.08);
     box-shadow: 0 8px 20px -8px var(--primary-glow);
-    @apply -translate-y-0.5;
+  }
+
+  .btn-outline:active {
+    transform: scale(0.97);
   }
 
   .section-padding {
-    @apply py-10 md:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto;
+    @apply py-14 sm:py-16 md:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto;
   }
 
-  /* Gradient Text */
   .text-gradient {
     @apply bg-clip-text text-transparent bg-gradient-to-r;
     background-image: linear-gradient(135deg, #6366F1 0%, #38BDF8 50%, #8B5CF6 100%);
@@ -149,71 +137,32 @@
   .text-gradient-gold {
     @apply bg-clip-text text-transparent bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500;
   }
-
-  /* Interactive Navigation Link Indicator */
-  .nav-link {
-    @apply relative py-1 px-3 text-sm font-semibold tracking-wide transition-colors duration-300 text-[var(--text-muted)] hover:text-[var(--text-main)];
-  }
-
-  .nav-link.active {
-    @apply text-[var(--text-main)];
-  }
-
-  .nav-link::after {
-    content: '';
-    position: absolute;
-    bottom: -2px;
-    left: 50%;
-    transform: translateX(-50%) scaleX(0);
-    width: 20px;
-    height: 2px;
-    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
-    border-radius: 2px;
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .nav-link:hover::after,
-  .nav-link.active::after {
-    transform: translateX(-50%) scaleX(1);
-  }
 }
 
-/* Animations */
-@keyframes float {
+/* GPU-composited lightweight keyframes */
+@keyframes float-gentle {
   0%, 100% {
-    transform: translateY(0px) rotate(0deg);
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translateY(-12px) rotate(2deg);
+    transform: translate3d(0, -10px, 0);
   }
 }
 
-@keyframes pulse-slow {
-  0%, 100% {
-    opacity: 0.25;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.45;
-    transform: scale(1.08);
-  }
+.animate-float-slow {
+  animation: float-gentle 6s ease-in-out infinite;
+  will-change: transform;
 }
 
-.animate-float {
-  animation: float 6s ease-in-out infinite;
+.animate-float-medium {
+  animation: float-gentle 4.8s ease-in-out infinite;
+  will-change: transform;
 }
 
-.animate-pulse-slow {
-  animation: pulse-slow 8s ease-in-out infinite;
-}
-
-/* Aurora Backdrop Layers */
+/* Lightweight Radial-Gradient Aurora Backdrop (No expensive CSS blur filters) */
 .aurora-container {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   overflow: hidden;
   pointer-events: none;
   z-index: 0;
@@ -222,170 +171,93 @@
 .aurora-blob {
   position: absolute;
   border-radius: 50%;
-  filter: blur(120px);
-  mix-blend-mode: screen;
-  opacity: 0.15;
-  will-change: transform;
+  opacity: 0.18;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0);
 }
 
 .aurora-1 {
-  width: 600px;
-  height: 600px;
-  background: var(--primary-color);
-  top: -10%;
-  left: -10%;
+  width: 680px;
+  height: 680px;
+  background: radial-gradient(circle, var(--primary-color) 0%, transparent 68%);
+  top: -18%;
+  left: -12%;
 }
 
 .aurora-2 {
-  width: 500px;
-  height: 500px;
-  background: var(--secondary-color);
-  bottom: 10%;
-  right: -10%;
+  width: 580px;
+  height: 580px;
+  background: radial-gradient(circle, var(--secondary-color) 0%, transparent 68%);
+  bottom: -5%;
+  right: -12%;
 }
 
 .aurora-3 {
-  width: 400px;
-  height: 400px;
-  background: var(--accent-color);
-  top: 30%;
-  left: 50%;
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, var(--accent-color) 0%, transparent 68%);
+  top: 25%;
+  left: 42%;
+  opacity: 0.12;
+}
+
+.light .aurora-blob {
+  opacity: 0.1;
 }
 
 /* Grid overlay */
 .grid-overlay {
-  background-size: 50px 50px;
-  background-image: 
-    linear-gradient(to right, rgba(99, 102, 241, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-image:
+    linear-gradient(to right, rgba(99, 102, 241, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(99, 102, 241, 0.04) 1px, transparent 1px);
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 0;
 }
 
-/* Spotlight cursor glow overlay */
+/* Pointer-only subtle spotlight (disabled on touch devices to avoid scroll/paint lag) */
 .spotlight-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: 1000;
-  pointer-events: none;
-  background: radial-gradient(600px circle at var(--mouse-x, 0) var(--mouse-y, 0), rgba(99, 102, 241, 0.04), transparent 80%);
+  display: none;
 }
 
-/* Magnetic Button helper styling */
-.magnetic-btn {
-  display: inline-flex;
-  position: relative;
-  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-overlay {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(520px circle at var(--mouse-x, 50%) var(--mouse-y, 35%), rgba(99, 102, 241, 0.06), transparent 75%);
+  }
 }
 
-/* Orbit skill circle positioning helper */
-.orbit-circle {
-  border: 1px dashed rgba(99, 102, 241, 0.2);
-  border-radius: 50%;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+/* Custom thin scrollbar */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
 }
 
-/* Light Theme Color & Font Contrast Overrides */
-/* Global overrides for dark Tailwind class names in light mode */
-.light .bg-slate-900, 
-.light .bg-slate-900\/50, 
-.light .bg-slate-900\/60 {
-  background-color: #f1f5f9 !important; /* light slate-100 */
-  color: #334155 !important;
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
 }
 
-.light .bg-\[\#0F172A\] {
-  background-color: var(--bg-card) !important;
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: rgba(99, 102, 241, 0.25);
+  border-radius: 9999px;
 }
 
-.light .text-slate-300 {
-  color: #334155 !important; /* high-contrast dark slate */
-}
-
-.light .text-slate-400 {
-  color: #475569 !important; /* high-contrast dark grey */
-}
-
-.light .text-slate-500 {
-  color: #64748b !important;
-}
-
-.light .border-white\/5,
-.light .border-white\/10 {
-  border-color: rgba(99, 102, 241, 0.08) !important;
-}
-
-/* Handle white text in containers that should be dark in light mode */
-.light .text-white:not(
-  .btn-primary,
-  .btn-primary *,
-  .bg-primary-500,
-  .bg-primary-500 *,
-  [class*="bg-black"],
-  [class*="bg-black"] *,
-  [class*="bg-slate-950"],
-  [class*="bg-slate-950"] *,
-  .bg-rose-500,
-  .bg-emerald-500
-) {
-  color: #0f172a !important;
-}
-
-/* Make sure headers are high contrast */
-.light h1.text-white, 
-.light h2.text-white, 
-.light h3.text-white, 
-.light h4.text-white, 
-.light h5.text-white, 
-.light h6.text-white {
-  color: #0f172a !important;
-}
-
-/* Preserve primary buttons text color */
-.light .btn-primary,
-.light .btn-primary *,
-.light .bg-primary-500,
-.light .bg-primary-500 * {
-  color: #ffffff !important;
-}
-
-/* Textarea/Input custom borders & focus colors */
-.light input, 
-.light textarea {
-  color: #0f172a !important;
-  background-color: rgba(241, 245, 249, 0.7) !important;
-  border-color: rgba(99, 102, 241, 0.15) !important;
-}
-
-.light input::placeholder, 
-.light textarea::placeholder {
-  color: #94a3b8 !important;
-  opacity: 0.8 !important;
-}
-
-/* Scrollbar overrides for light mode */
 .light .scrollbar-thin::-webkit-scrollbar-thumb {
-  background-color: rgba(0, 0, 0, 0.15) !important;
+  background-color: rgba(15, 23, 42, 0.18);
 }
 
-/* Grid overlay in hero/timelines */
-.light .grid-overlay {
-  background-image: linear-gradient(to right, rgba(99, 102, 241, 0.03) 1px, transparent 1px),
-                    linear-gradient(to bottom, rgba(99, 102, 241, 0.03) 1px, transparent 1px) !important;
-}
-
-/* Orbs blur adjustments */
-.light .bg-primary-500\/5, 
-.light .bg-secondary-color\/5, 
-.light .bg-accent-color\/5 {
-  background-color: rgba(99, 102, 241, 0.03) !important;
-  filter: blur(140px) !important;
+/* Respect user reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
