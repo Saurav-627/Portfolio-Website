@@ -128,7 +128,7 @@ const Contact = () => {
 
               {/* Calendly */}
               <a
-                href="https://calendly.com/sauravluitel"
+                href="https://calendly.com/luitelsaurav627/30min"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full p-3.5 sm:p-4 glass rounded-xl border border-slate-200/80 dark:border-white/10 hover:border-purple-500/40 flex items-center justify-between gap-3 transition-colors group cursor-pointer"
