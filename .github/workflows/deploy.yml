@@ -18,7 +18,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20 # Use your preferred Node version
+          node-version: 22
           cache: 'npm'
 
       # 3. Install dependencies and Build the React app
@@ -34,11 +34,10 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          # Change './dist/' to './build/' if you aren't using Vite
-          local-dir: ./dist/ 
-          # Use '/' or the path provided by DepHost (e.g., /public_html/)
+          local-dir: ./dist/
           server-dir: ./htdocs/
           protocol: ftp
-          port: 21 
-          # This ensures old files not in your build are deleted from the server
-          dangerous-clean-slate: true
+          port: 21
+          timeout: 180000
+          # Incremental sync via .ftp-deploy-sync-state.json avoids wiping & re-uploading all files every run
+          dangerous-clean-slate: false
