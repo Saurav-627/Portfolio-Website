@@ -18,7 +18,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 20
           cache: 'npm'
 
       # 3. Install dependencies and Build the React app
@@ -39,5 +39,6 @@ jobs:
           protocol: ftp
           port: 21
           timeout: 180000
+          log-level: verbose
           # Incremental sync via .ftp-deploy-sync-state.json avoids wiping & re-uploading all files every run
           dangerous-clean-slate: false
