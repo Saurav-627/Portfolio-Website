@@ -156,26 +156,4 @@ export const projects = [
     githubUrl: 'https://github.com/Saurav-627/my-blog-app',
     featured: true
   },
-  {
-    id: '8',
-    title: 'Portfolio Website',
-    description: 'High-fidelity developer portfolio presenting projects, qualifications, and engineering skills',
-    longDescription: 'A responsive developer portfolio showcasing personal works, qualifications, experience timeline, and visual case studies. Built with React and optimized for smooth user interactions.',
-    problemSolved: 'Web portfolios are often static, failing to reflect the interactive capability and technical depth of a fullstack engineer.',
-    features: [
-      'Polished glassmorphism dashboard styling with dark/light mode',
-      'Interactive skill orbits and terminal explorers',
-      'Full case study detail modal system',
-      'Dynamic responsive design and performance optimizations'
-    ],
-    myContribution: 'Architected the interactive widgets, Bento layouts, timeline components, and styling configurations.',
-    challenges: 'Balancing visually rich cursor shadows and gradients with layout performance on mobile web viewports.',
-    solutions: 'Optimized animation loops by moving calculations to CSS animations and utilizing Framer Motion hardware-accelerated bindings.',
-    results: 'Delivered an interactive, fully responsive showcase representing professional engineering capability at a senior standard.',
-    image: '/Portfolio.png',
-    techStack: ['React.js', 'JavaScript', 'Tailwind CSS', 'Framer Motion', 'Vite'],
-    liveUrl: 'https://sauravluitel.com.np',
-    githubUrl: 'https://github.com/Saurav-627/Portfolio-Website.git',
-    featured: true
-  }
 ];
