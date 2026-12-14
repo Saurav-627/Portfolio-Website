@@ -43,7 +43,7 @@ const Hero = () => {
     <section
       ref={heroRef}
       id="home"
-      className="relative min-h-[100svh] flex items-center justify-center overflow-hidden bg-transparent pt-28 pb-14 sm:pt-32 sm:pb-16 lg:py-24"
+      className="relative min-h-[92svh] lg:min-h-[88svh] flex items-center justify-center overflow-hidden bg-transparent pt-24 pb-10 sm:pt-28 sm:pb-12 lg:py-16"
     >
       {/* Pointer Spotlight */}
       <div className="spotlight-overlay" />
