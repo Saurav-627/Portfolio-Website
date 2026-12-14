@@ -36,13 +36,15 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq lftp
-          lftp --env-password -u "$FTP_USERNAME" "$FTP_SERVER" << 'EOF'
-          set cmd:fail-exit yes
-          set ftp:ssl-allow no
-          set ftp:passive-mode yes
-          set net:timeout 30
-          set net:max-retries 3
-          set net:reconnect-interval-base 5
-          mirror -R --delete --no-perms --verbose ./dist/ ./htdocs/
-          bye
-          EOF
+          echo "Starting LFTP deployment to $FTP_SERVER..."
+          lftp --env-password -u "$FTP_USERNAME" "$FTP_SERVER" -e "
+            set cmd:fail-exit yes;
+            set ftp:ssl-allow no;
+            set ftp:passive-mode yes;
+            set net:timeout 30;
+            set net:max-retries 3;
+            set net:reconnect-interval-base 5;
+            mirror -R --delete --no-perms --verbose=3 ./dist/ ./htdocs/;
+            bye
+          "
+          echo "LFTP deployment completed."
